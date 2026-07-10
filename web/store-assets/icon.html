@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>App Icon 512x512</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #555; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .canvas {
+    width: 512px; height: 512px;
+    background: linear-gradient(145deg, #0F4C35 0%, #1B6B4A 50%, #0A3828 100%);
+    border-radius: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .bg-circle.c1 { width: 420px; height: 420px; top: -100px; right: -100px; }
+  .bg-circle.c2 { width: 300px; height: 300px; bottom: -80px; left: -80px; }
+  .bg-circle.c3 { width: 180px; height: 180px; top: 50px; left: 20px; background: rgba(255,255,255,0.03); }
+
+  .top-band {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, #4CAF50, #81C784, #4CAF50);
+  }
+  .bottom-band {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, #4CAF50, #81C784, #4CAF50);
+  }
+
+  .icon-wrapper {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0; z-index: 2;
+  }
+
+  .building-svg {
+    width: 240px; height: 200px;
+  }
+
+  .app-name {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 1px;
+    margin-top: 8px;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .app-sub {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 3px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .wheat-left, .wheat-right {
+    position: absolute;
+    bottom: 60px;
+    opacity: 0.15;
+  }
+  .wheat-left { left: 20px; transform: rotate(-15deg); }
+  .wheat-right { right: 20px; transform: rotate(15deg) scaleX(-1); }
+
+  .dot-grid {
+    position: absolute; bottom: 20px; right: 24px;
+    display: grid; grid-template-columns: repeat(4, 8px); gap: 5px;
+    opacity: 0.12;
+  }
+  .dot { width: 8px; height: 8px; background: white; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="bg-circle c1"></div>
+  <div class="bg-circle c2"></div>
+  <div class="bg-circle c3"></div>
+  <div class="top-band"></div>
+  <div class="bottom-band"></div>
+
+  <!-- Wheat decoration -->
+  <svg class="wheat-left" width="80" height="160" viewBox="0 0 80 160" fill="white">
+    <line x1="40" y1="160" x2="40" y2="0" stroke="white" stroke-width="3"/>
+    <ellipse cx="40" cy="20" rx="10" ry="18" fill="white"/>
+    <ellipse cx="25" cy="45" rx="9" ry="16" fill="white" transform="rotate(-30 25 45)"/>
+    <ellipse cx="55" cy="45" rx="9" ry="16" fill="white" transform="rotate(30 55 45)"/>
+    <ellipse cx="22" cy="75" rx="8" ry="14" fill="white" transform="rotate(-25 22 75)"/>
+    <ellipse cx="58" cy="75" rx="8" ry="14" fill="white" transform="rotate(25 58 75)"/>
+    <ellipse cx="24" cy="105" rx="7" ry="12" fill="white" transform="rotate(-20 24 105)"/>
+    <ellipse cx="56" cy="105" rx="7" ry="12" fill="white" transform="rotate(20 56 105)"/>
+  </svg>
+  <svg class="wheat-right" width="80" height="160" viewBox="0 0 80 160" fill="white">
+    <line x1="40" y1="160" x2="40" y2="0" stroke="white" stroke-width="3"/>
+    <ellipse cx="40" cy="20" rx="10" ry="18" fill="white"/>
+    <ellipse cx="25" cy="45" rx="9" ry="16" fill="white" transform="rotate(-30 25 45)"/>
+    <ellipse cx="55" cy="45" rx="9" ry="16" fill="white" transform="rotate(30 55 45)"/>
+    <ellipse cx="22" cy="75" rx="8" ry="14" fill="white" transform="rotate(-25 22 75)"/>
+    <ellipse cx="58" cy="75" rx="8" ry="14" fill="white" transform="rotate(25 58 75)"/>
+    <ellipse cx="24" cy="105" rx="7" ry="12" fill="white" transform="rotate(-20 24 105)"/>
+    <ellipse cx="56" cy="105" rx="7" ry="12" fill="white" transform="rotate(20 56 105)"/>
+  </svg>
+
+  <div class="icon-wrapper">
+    <!-- Panchayat building SVG -->
+    <svg class="building-svg" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Base platform -->
+      <rect x="10" y="175" width="220" height="12" rx="4" fill="rgba(255,255,255,0.3)"/>
+      <!-- Main building -->
+      <rect x="40" y="110" width="160" height="65" rx="4" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <!-- Columns -->
+      <rect x="55" y="115" width="14" height="60" rx="3" fill="rgba(255,255,255,0.35)"/>
+      <rect x="85" y="115" width="14" height="60" rx="3" fill="rgba(255,255,255,0.35)"/>
+      <rect x="115" y="115" width="10" height="60" rx="3" fill="rgba(255,255,255,0.35)"/>
+      <rect x="141" y="115" width="14" height="60" rx="3" fill="rgba(255,255,255,0.35)"/>
+      <rect x="171" y="115" width="14" height="60" rx="3" fill="rgba(255,255,255,0.35)"/>
+      <!-- Door -->
+      <rect x="106" y="135" width="28" height="40" rx="14" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <!-- Main roof / pediment -->
+      <polygon points="30,110 120,55 210,110" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+      <!-- Decorative roof line -->
+      <polygon points="50,110 120,70 190,110" fill="rgba(255,255,255,0.15)"/>
+      <!-- Center spire -->
+      <polygon points="110,55 120,15 130,55" fill="rgba(255,255,255,0.5)" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+      <!-- Spire ball -->
+      <circle cx="120" cy="12" r="7" fill="white"/>
+      <!-- Side towers -->
+      <rect x="18" y="135" width="28" height="40" rx="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+      <polygon points="14,135 32,110 50,135" fill="rgba(255,255,255,0.3)"/>
+      <rect x="194" y="135" width="28" height="40" rx="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+      <polygon points="190,135 208,110 226,135" fill="rgba(255,255,255,0.3)"/>
+      <!-- Windows on towers -->
+      <rect x="25" y="145" width="14" height="16" rx="7" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <rect x="201" y="145" width="14" height="16" rx="7" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <!-- Ashoka chakra on pediment -->
+      <circle cx="120" cy="88" r="13" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+      <circle cx="120" cy="88" r="3" fill="rgba(255,255,255,0.7)"/>
+      <line x1="120" y1="75" x2="120" y2="101" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <line x1="107" y1="88" x2="133" y2="88" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <line x1="111" y1="79" x2="129" y2="97" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+      <line x1="129" y1="79" x2="111" y2="97" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+    </svg>
+
+    <div class="app-name">Smart Panchayat</div>
+    <div class="app-sub">Digital Governance</div>
+  </div>
+
+  <div class="dot-grid">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+</div>
+</body>
+</html>

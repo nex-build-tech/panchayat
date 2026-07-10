@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Screenshot 1 — Home Screen</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #222; display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
+  .phone {
+    width: 390px; height: 844px;
+    background: #0F4C35;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Status bar */
+  .status-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 20px 4px; font-size: 13px; color: rgba(255,255,255,0.9);
+    font-weight: 600;
+  }
+
+  /* Header */
+  .header {
+    padding: 8px 20px 20px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .greeting { font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 4px; }
+  .village-name { font-size: 26px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+  .header-right { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px; background: rgba(255,255,255,0.15);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  /* Stats banner */
+  .stats-banner {
+    margin: 0 16px 16px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 14px 18px;
+    display: flex; justify-content: space-around;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: white; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.15); }
+
+  /* Village illustration area */
+  .village-art {
+    margin: 0 16px 16px;
+    height: 130px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%);
+    border-radius: 16px;
+    overflow: hidden; position: relative;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+
+  /* Main content card */
+  .content-area {
+    background: #f0f7f3;
+    border-radius: 28px 28px 0 0;
+    flex: 1; padding: 20px 16px;
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 530px;
+  }
+
+  .section-title {
+    font-size: 13px; font-weight: 700; color: #6B7280;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: 12px; padding: 0 4px;
+  }
+
+  /* Services grid */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-bottom: 20px;
+  }
+  .service-card {
+    background: white; border-radius: 16px; padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin: 0 auto 8px;
+  }
+  .service-name { font-size: 12px; font-weight: 600; color: #1F2937; }
+
+  /* Notice card */
+  .notice-card {
+    background: white; border-radius: 16px; padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 12px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .notice-dot { width: 10px; height: 10px; border-radius: 50%; background: #0F4C35; flex-shrink: 0; margin-top: 4px; }
+  .notice-title { font-size: 13px; font-weight: 700; color: #1F2937; margin-bottom: 3px; }
+  .notice-sub { font-size: 11px; color: #6B7280; }
+  .notice-badge { font-size: 10px; background: #e8f5ee; color: #0F4C35; font-weight: 700; padding: 3px 8px; border-radius: 20px; float: right; }
+
+  /* Complaint status */
+  .complaint-row {
+    background: white; border-radius: 14px; padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .status-chip {
+    font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .chip-green { background: #dcfce7; color: #166534; }
+  .chip-orange { background: #fff7ed; color: #c2410c; }
+  .complaint-text { font-size: 12px; color: #374151; flex: 1; }
+  .complaint-id { font-size: 10px; color: #9CA3AF; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 76px; background: white;
+    border-top: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: space-around;
+    padding-bottom: 16px;
+  }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .nav-icon { font-size: 22px; }
+  .nav-label { font-size: 10px; color: #9CA3AF; font-weight: 500; }
+  .nav-item.active .nav-label { color: #0F4C35; font-weight: 700; }
+  .nav-item.active .nav-icon { filter: none; }
+  .nav-active-dot { width: 4px; height: 4px; background: #0F4C35; border-radius: 50%; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="greeting">Good morning, Sachin 👋</div>
+      <div class="village-name">Nerle GP</div>
+    </div>
+    <div class="header-right">
+      <div class="icon-btn">🔔</div>
+      <div class="icon-btn">👤</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-banner">
+    <div class="stat-item">
+      <div class="stat-num">1,247</div>
+      <div class="stat-label">Citizens</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">38</div>
+      <div class="stat-label">Active Cases</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Resolved</div>
+    </div>
+  </div>
+
+  <!-- Village illustration -->
+  <div class="village-art">
+    <svg width="358" height="130" viewBox="0 0 358 130" fill="none">
+      <!-- Sky gradient -->
+      <rect width="358" height="130" fill="url(#sky)"/>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.05)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+        </linearGradient>
+      </defs>
+      <!-- Hills -->
+      <ellipse cx="60" cy="140" rx="100" ry="70" fill="rgba(255,255,255,0.08)"/>
+      <ellipse cx="300" cy="145" rx="90" ry="65" fill="rgba(255,255,255,0.06)"/>
+      <!-- Panchayat building -->
+      <rect x="140" y="55" width="78" height="75" rx="3" fill="rgba(255,255,255,0.18)"/>
+      <polygon points="135,55 179,20 223,55" fill="rgba(255,255,255,0.25)"/>
+      <polygon points="157,55 179,30 201,55" fill="rgba(255,255,255,0.15)"/>
+      <rect x="164" y="78" width="30" height="52" rx="15" fill="rgba(255,255,255,0.12)"/>
+      <rect x="148" y="65" width="14" height="65" rx="3" fill="rgba(255,255,255,0.2)"/>
+      <rect x="196" y="65" width="14" height="65" rx="3" fill="rgba(255,255,255,0.2)"/>
+      <polygon points="170,20 179,2 188,20" fill="rgba(255,255,255,0.4)"/>
+      <circle cx="179" cy="1" r="5" fill="white"/>
+      <!-- Trees -->
+      <rect x="100" y="95" width="8" height="35" fill="rgba(255,255,255,0.15)"/>
+      <circle cx="104" cy="88" r="20" fill="rgba(255,255,255,0.12)"/>
+      <rect x="250" y="90" width="8" height="40" fill="rgba(255,255,255,0.15)"/>
+      <circle cx="254" cy="82" r="22" fill="rgba(255,255,255,0.1)"/>
+      <!-- Small houses -->
+      <rect x="48" y="88" width="34" height="42" rx="2" fill="rgba(255,255,255,0.12)"/>
+      <polygon points="44,88 65,68 86,88" fill="rgba(255,255,255,0.18)"/>
+      <rect x="276" y="85" width="38" height="45" rx="2" fill="rgba(255,255,255,0.12)"/>
+      <polygon points="272,85 295,63 318,85" fill="rgba(255,255,255,0.18)"/>
+      <!-- Ground -->
+      <rect x="0" y="125" width="358" height="5" fill="rgba(255,255,255,0.1)"/>
+      <!-- Stars/dots -->
+      <circle cx="40" cy="20" r="1.5" fill="rgba(255,255,255,0.4)"/>
+      <circle cx="320" cy="15" r="2" fill="rgba(255,255,255,0.3)"/>
+      <circle cx="200" cy="10" r="1" fill="rgba(255,255,255,0.35)"/>
+    </svg>
+  </div>
+
+  <!-- Content Card -->
+  <div class="content-area">
+    <div class="section-title">Quick Services</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon" style="background:#e8f5ee">📋</div>
+        <div class="service-name">File Complaint</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#eff6ff">📄</div>
+        <div class="service-name">Certificates</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#fff7ed">💧</div>
+        <div class="service-name">Water Bill</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#fdf4ff">📢</div>
+        <div class="service-name">Notices</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#fff1f2">🏛️</div>
+        <div class="service-name">Schemes</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#f0fdf4">🤖</div>
+        <div class="service-name">AI Assistant</div>
+      </div>
+    </div>
+
+    <div class="section-title">Recent Notices</div>
+    <div class="notice-card">
+      <div class="notice-dot"></div>
+      <div style="flex:1">
+        <span class="notice-badge">NEW</span>
+        <div class="notice-title">Gram Sabha Meeting — July 15</div>
+        <div class="notice-sub">All villagers are invited · 10:00 AM at Panchayat Bhavan</div>
+      </div>
+    </div>
+    <div class="notice-card">
+      <div class="notice-dot" style="background:#2563eb"></div>
+      <div style="flex:1">
+        <div class="notice-title">PM Kisan Yojana — Apply Now</div>
+        <div class="notice-sub">Last date: July 31, 2026 · ₹6000/year benefit</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px">My Complaints</div>
+    <div class="complaint-row">
+      <span class="status-chip chip-green">Resolved</span>
+      <div style="flex:1">
+        <div class="complaint-text">Road repair near school gate</div>
+        <div class="complaint-id">#2401 · 3 days ago</div>
+      </div>
+    </div>
+    <div class="complaint-row">
+      <span class="status-chip chip-orange">In Progress</span>
+      <div style="flex:1">
+        <div class="complaint-text">Broken streetlight on main road</div>
+        <div class="complaint-id">#2398 · 5 days ago</div>
+      </div>
+    </div>
+
+    <!-- Bottom nav spacer -->
+    <div style="height:76px"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label" style="color:#0F4C35">Home</div>
+      <div class="nav-active-dot"></div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">⚙️</div>
+      <div class="nav-label">Services</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">👤</div>
+      <div class="nav-label">Profile</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

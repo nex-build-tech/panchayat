@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Screenshot 2 — Services Screen</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #222; display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
+  .phone {
+    width: 390px; height: 844px;
+    background: #f0f7f3;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .status-bar {
+    background: #0F4C35;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 20px 4px; font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 600;
+  }
+  .header {
+    background: #0F4C35; padding: 8px 20px 24px;
+  }
+  .header h1 { font-size: 26px; font-weight: 800; color: white; margin-bottom: 6px; }
+  .header p { font-size: 14px; color: rgba(255,255,255,0.65); }
+
+  .search-bar {
+    margin: -18px 16px 16px;
+    background: white; border-radius: 14px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .search-bar span { font-size: 18px; }
+  .search-bar p { font-size: 14px; color: #9CA3AF; }
+
+  .content { padding: 0 16px; overflow: hidden; }
+
+  .category-label {
+    font-size: 12px; font-weight: 700; color: #6B7280; letter-spacing: 0.5px;
+    text-transform: uppercase; margin: 16px 0 10px 4px;
+  }
+
+  .service-list { display: flex; flex-direction: column; gap: 10px; }
+  .service-item {
+    background: white; border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .svc-icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .svc-body { flex: 1; }
+  .svc-name { font-size: 15px; font-weight: 700; color: #1F2937; margin-bottom: 3px; }
+  .svc-desc { font-size: 12px; color: #6B7280; line-height: 1.4; }
+  .svc-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; margin-top: 5px; display: inline-block; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-orange { background: #fff7ed; color: #c2410c; }
+  .svc-arrow { font-size: 18px; color: #D1D5DB; }
+
+  .section-tag {
+    background: #e8f5ee; color: #0F4C35;
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 20px; display: inline-block; margin-bottom: 8px;
+  }
+
+  .bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 76px; background: white;
+    border-top: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: space-around;
+    padding-bottom: 16px;
+  }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .nav-icon { font-size: 22px; }
+  .nav-label { font-size: 10px; color: #9CA3AF; font-weight: 500; }
+  .nav-active-dot { width: 4px; height: 4px; background: #0F4C35; border-radius: 50%; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+
+  <div class="header">
+    <h1>Services</h1>
+    <p>All citizen services at your fingertips</p>
+  </div>
+
+  <div class="search-bar">
+    <span>🔍</span>
+    <p>Search services...</p>
+  </div>
+
+  <div class="content">
+    <div class="category-label">Civic Services</div>
+    <div class="service-list">
+      <div class="service-item">
+        <div class="svc-icon" style="background:#fef3c7">📋</div>
+        <div class="svc-body">
+          <div class="svc-name">File a Complaint</div>
+          <div class="svc-desc">Report road, water, street light, sanitation issues</div>
+          <span class="svc-badge badge-green">38 active</span>
+        </div>
+        <div class="svc-arrow">›</div>
+      </div>
+      <div class="service-item">
+        <div class="svc-icon" style="background:#dbeafe">💧</div>
+        <div class="svc-body">
+          <div class="svc-name">Water Bill Payment</div>
+          <div class="svc-desc">View dues and pay securely online · Digital receipt</div>
+          <span class="svc-badge badge-orange">Due: ₹240</span>
+        </div>
+        <div class="svc-arrow">›</div>
+      </div>
+    </div>
+
+    <div class="category-label">Certificates & Documents</div>
+    <div class="service-list">
+      <div class="service-item">
+        <div class="svc-icon" style="background:#f0fdf4">📄</div>
+        <div class="svc-body">
+          <div class="svc-name">Birth Certificate</div>
+          <div class="svc-desc">Apply online · Download verified PDF · 3–5 working days</div>
+          <span class="svc-badge badge-blue">Online</span>
+        </div>
+        <div class="svc-arrow">›</div>
+      </div>
+      <div class="service-item">
+        <div class="svc-icon" style="background:#fdf4ff">🏠</div>
+        <div class="svc-body">
+          <div class="svc-name">Residence Certificate</div>
+          <div class="svc-desc">Domicile proof for applications & scholarships</div>
+          <span class="svc-badge badge-blue">Online</span>
+        </div>
+        <div class="svc-arrow">›</div>
+      </div>
+      <div class="service-item">
+        <div class="svc-icon" style="background:#fff1f2">💰</div>
+        <div class="svc-body">
+          <div class="svc-name">Income Certificate</div>
+          <div class="svc-desc">Required for scholarships, bank loans, schemes</div>
+          <span class="svc-badge badge-blue">Online</span>
+        </div>
+        <div class="svc-arrow">›</div>
+      </div>
+    </div>
+
+    <div style="height: 90px"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Home</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">⚙️</div>
+      <div class="nav-label" style="color:#0F4C35;font-weight:700">Services</div>
+      <div class="nav-active-dot"></div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">👤</div>
+      <div class="nav-label">Profile</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

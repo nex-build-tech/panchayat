@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "Smart Gram Panchayat",
+    "slug": "smart-gram-panchayat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "grampanchayat",
+    "splash": {
+      "image": "./assets/splash.png",
+      "backgroundColor": "#0F4C35",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.nexbuild.smartpanchayat",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Required for uploading complaint photos",
+        "NSLocationWhenInUseUsageDescription": "Required for complaint location tagging",
+        "NSPhotoLibraryUsageDescription": "Required for uploading documents"
+      }
+    },
+    "android": {
+      "package": "com.nexbuild.smartpanchayat",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      "expo-image-picker",
+      "expo-document-picker",
+      "expo-location"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "43ef9e7d-d93a-4788-8d5c-f2e0ca81f72d"
+      }
+    }
+  }
+}

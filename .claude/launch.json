@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "admin"],
+      "port": 3000,
+      "autoPort": true
+    }
+  ,{
+      "name": "web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "web", "--listen", "4000"],
+      "port": 4000,
+      "autoPort": true
+    }
+  ]
+}

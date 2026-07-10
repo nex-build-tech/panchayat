@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Feature Graphic 1024x500</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .canvas {
+    width: 1024px; height: 500px;
+    background: linear-gradient(135deg, #0A3828 0%, #0F4C35 40%, #1B6B4A 70%, #156040 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Background decorations */
+  .bg-arc {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .arc1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+  .arc2 { width: 400px; height: 400px; bottom: -150px; left: -80px; }
+  .arc3 { width: 250px; height: 250px; top: 30px; right: 280px; }
+
+  .dot-pattern {
+    position: absolute; right: 40px; top: 30px;
+    display: grid; grid-template-columns: repeat(8, 10px); gap: 8px;
+    opacity: 0.1;
+  }
+  .dot { width: 5px; height: 5px; background: white; border-radius: 50%; }
+
+  /* Left content */
+  .left-content {
+    padding: 50px 0 50px 64px;
+    flex: 1; z-index: 2;
+    display: flex; flex-direction: column;
+    justify-content: center;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(76, 175, 80, 0.25);
+    border: 1px solid rgba(76, 175, 80, 0.5);
+    border-radius: 100px;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+  .badge-dot { width: 8px; height: 8px; background: #4CAF50; border-radius: 50%; }
+  .badge-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #81C784; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+  .headline {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .headline span { color: #81C784; }
+
+  .tagline {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 32px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .features {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .feature-item {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .check {
+    width: 20px; height: 20px; background: rgba(76,175,80,0.3); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .check-inner { width: 10px; height: 10px; background: #4CAF50; border-radius: 50%; }
+  .feature-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; color: rgba(255,255,255,0.85); }
+
+  /* Right phone mockup */
+  .right-content {
+    width: 340px; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding-right: 50px; z-index: 2; flex-shrink: 0;
+  }
+
+  .phone {
+    width: 200px; height: 400px;
+    background: #0a0a0a;
+    border-radius: 32px;
+    border: 3px solid rgba(255,255,255,0.15);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    transform: rotate(4deg);
+  }
+  .phone-notch {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 70px; height: 22px;
+    background: #0a0a0a; border-radius: 0 0 14px 14px;
+    z-index: 10;
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #0F4C35 0%, #0d4230 100%);
+    padding-top: 22px;
+  }
+  .phone-status-bar {
+    display: flex; justify-content: space-between; padding: 6px 14px 0;
+  }
+  .pst { font-size: 7px; color: rgba(255,255,255,0.7); font-family: 'Segoe UI', Arial, sans-serif; }
+  .phone-header {
+    padding: 10px 14px 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ph-greeting { font-size: 8px; color: rgba(255,255,255,0.6); font-family: 'Segoe UI', Arial, sans-serif; }
+  .ph-village { font-size: 11px; font-weight: 700; color: white; font-family: 'Segoe UI', Arial, sans-serif; }
+  .ph-bell { width: 20px; height: 20px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 9px; }
+
+  .phone-card {
+    margin: 4px 10px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .pc-label { font-size: 7px; color: rgba(255,255,255,0.6); font-family: 'Segoe UI', Arial, sans-serif; margin-bottom: 4px; }
+  .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .pc-item {
+    background: rgba(255,255,255,0.1); border-radius: 7px;
+    padding: 6px 4px; text-align: center;
+  }
+  .pc-icon { font-size: 10px; margin-bottom: 2px; }
+  .pc-name { font-size: 5px; color: rgba(255,255,255,0.75); font-family: 'Segoe UI', Arial, sans-serif; }
+
+  .phone-notice {
+    margin: 4px 10px;
+    background: rgba(76,175,80,0.2);
+    border: 1px solid rgba(76,175,80,0.3);
+    border-radius: 8px; padding: 6px 8px;
+  }
+  .pn-label { font-size: 6px; color: #81C784; font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600; margin-bottom: 2px; }
+  .pn-text { font-size: 7px; color: rgba(255,255,255,0.8); font-family: 'Segoe UI', Arial, sans-serif; }
+
+  .phone-list { margin: 4px 10px; display: flex; flex-direction: column; gap: 3px; }
+  .pl-item {
+    background: rgba(255,255,255,0.08); border-radius: 6px;
+    padding: 5px 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .pl-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .pl-text { font-size: 6.5px; color: rgba(255,255,255,0.75); font-family: 'Segoe UI', Arial, sans-serif; }
+
+  /* India flag accent bottom */
+  .india-stripe {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #FF9933 33%, white 33%, white 66%, #138808 66%);
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="bg-arc arc1"></div>
+  <div class="bg-arc arc2"></div>
+  <div class="bg-arc arc3"></div>
+
+  <div class="dot-pattern">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <div class="left-content">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text">🇮🇳 Made in India</span>
+    </div>
+    <div class="headline">Smart<br><span>Panchayat</span></div>
+    <div class="tagline">Digital governance for every village.<br>Complaints · Certificates · Payments · Notices</div>
+    <div class="features">
+      <div class="feature-item">
+        <div class="check"><div class="check-inner"></div></div>
+        <span class="feature-text">File & track complaints in real time</span>
+      </div>
+      <div class="feature-item">
+        <div class="check"><div class="check-inner"></div></div>
+        <span class="feature-text">Download birth, income & residence certificates</span>
+      </div>
+      <div class="feature-item">
+        <div class="check"><div class="check-inner"></div></div>
+        <span class="feature-text">Pay water bills · Browse 20+ govt schemes</span>
+      </div>
+      <div class="feature-item">
+        <div class="check"><div class="check-inner"></div></div>
+        <span class="feature-text">Available in Marathi, Hindi & English — free</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-content">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-status-bar">
+          <span class="pst">9:41</span>
+          <span class="pst">▌▌▌ 🔋</span>
+        </div>
+        <div class="phone-header">
+          <div>
+            <div class="ph-greeting">Good morning 👋</div>
+            <div class="ph-village">Nerle GP</div>
+          </div>
+          <div class="ph-bell">🔔</div>
+        </div>
+        <div class="phone-card">
+          <div class="pc-label">QUICK SERVICES</div>
+          <div class="pc-grid">
+            <div class="pc-item"><div class="pc-icon">📋</div><div class="pc-name">Complaint</div></div>
+            <div class="pc-item"><div class="pc-icon">📄</div><div class="pc-name">Certificate</div></div>
+            <div class="pc-item"><div class="pc-icon">💧</div><div class="pc-name">Water Bill</div></div>
+            <div class="pc-item"><div class="pc-icon">📢</div><div class="pc-name">Notices</div></div>
+            <div class="pc-item"><div class="pc-icon">🏛️</div><div class="pc-name">Schemes</div></div>
+            <div class="pc-item"><div class="pc-icon">🤖</div><div class="pc-name">AI Help</div></div>
+          </div>
+        </div>
+        <div class="phone-notice">
+          <div class="pn-label">📢 NEW NOTICE</div>
+          <div class="pn-text">Gram Sabha meeting on 15 July 2026 at 10:00 AM</div>
+        </div>
+        <div class="phone-list">
+          <div class="pl-item">
+            <div class="pl-dot" style="background:#4CAF50"></div>
+            <span class="pl-text">Road repair — Complaint #2401 Resolved ✓</span>
+          </div>
+          <div class="pl-item">
+            <div class="pl-dot" style="background:#FF9800"></div>
+            <span class="pl-text">Water supply — Complaint #2398 In Progress</span>
+          </div>
+          <div class="pl-item">
+            <div class="pl-dot" style="background:#2196F3"></div>
+            <span class="pl-text">Birth Certificate — Ready to download</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="india-stripe"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Store Assets — Export Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; padding: 40px 24px; }
+  .container { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 800; color: white; margin-bottom: 6px; }
+  .subtitle { font-size: 16px; color: #94a3b8; margin-bottom: 36px; }
+
+  .steps-banner {
+    background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+    padding: 24px 28px; margin-bottom: 36px;
+  }
+  .steps-banner h2 { font-size: 16px; font-weight: 700; color: #4CAF50; margin-bottom: 16px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .step-row { display: flex; gap: 14px; margin-bottom: 12px; align-items: flex-start; }
+  .step-num { width: 26px; height: 26px; background: #0F4C35; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .step-text { font-size: 14px; color: #cbd5e1; }
+  .step-text strong { color: white; }
+  code { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 2px 7px; font-size: 13px; color: #81C784; font-family: monospace; }
+
+  .assets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+  .asset-card {
+    background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .asset-card.mandatory { border-color: #0F4C35; }
+  .asset-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .asset-name { font-size: 16px; font-weight: 700; color: white; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+  .tag-must { background: #dcfce7; color: #166534; }
+  .tag-opt { background: #f1f5f9; color: #475569; }
+  .asset-size { font-size: 13px; color: #4CAF50; font-weight: 600; font-family: monospace; }
+  .asset-file { font-size: 13px; color: #94a3b8; }
+  .asset-file a { color: #60a5fa; text-decoration: none; }
+  .asset-file a:hover { text-decoration: underline; }
+  .device-info { font-size: 13px; color: #94a3b8; }
+  .instructions { background: #0f172a; border-radius: 10px; padding: 12px 14px; }
+  .instructions p { font-size: 12px; color: #94a3b8; line-height: 1.8; }
+  .instructions p strong { color: #e2e8f0; }
+
+  .tip-box {
+    background: #172036; border: 1px solid #1d4ed8; border-radius: 14px;
+    padding: 16px 20px; margin: 24px 0;
+    display: flex; gap: 12px;
+  }
+  .tip-box .icon { font-size: 20px; flex-shrink: 0; }
+  .tip-box p { font-size: 14px; color: #93c5fd; }
+  .tip-box strong { color: white; }
+
+  .warn-box {
+    background: #1c1409; border: 1px solid #78350f; border-radius: 14px;
+    padding: 16px 20px; margin: 24px 0;
+    display: flex; gap: 12px;
+  }
+  .warn-box p { font-size: 14px; color: #fcd34d; }
+
+  h2.section { font-size: 15px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin: 32px 0 14px; }
+
+  @media (max-width: 600px) { .assets-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>🎨 Smart Panchayat — Store Assets</h1>
+  <div class="subtitle">Play Console graphics export guide — all files ready to screenshot</div>
+
+  <!-- How to export -->
+  <div class="steps-banner">
+    <h2>How to Export as PNG (Chrome DevTools method)</h2>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-text">Open the asset file link below in Chrome</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-text">Press <code>F12</code> to open DevTools → click the <strong>device toolbar icon</strong> (📱) or press <code>Ctrl+Shift+M</code></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-text">In the device toolbar, click <strong>"Responsive"</strong> dropdown → set <strong>exact width × height</strong> shown below for each asset. Set DPR = <strong>1</strong></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-text">In DevTools, click the <strong>⋮ menu</strong> (three dots, top-right) → <strong>"Capture screenshot"</strong> (NOT "Capture full size screenshot")</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div class="step-text">Chrome downloads a PNG at the exact dimensions. Rename it as shown and upload to Play Console</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="icon">💡</div>
+    <p><strong>Shortcut:</strong> For phone screenshots (390×844 display), after DevTools capture you get a smaller PNG. Play Console accepts any size between 320px–3840px as long as the ratio is 9:16. So the 390×844 PNG is valid — no upscaling needed. For 512×512 icon, make sure the canvas is exactly 512×512 in DevTools.</p>
+  </div>
+
+  <h2 class="section">Mandatory Assets (blocking)</h2>
+  <div class="assets-grid">
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">🏛️ App Icon</div>
+        <span class="tag tag-must">MANDATORY</span>
+      </div>
+      <div class="asset-size">512 × 512 px · PNG · No transparency</div>
+      <div class="asset-file">File: <a href="icon.html" target="_blank">icon.html</a></div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 512 × 512<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> icon-512.png<br>
+        <strong>Note:</strong> Play Console says "no rounded corners" — the file has square corners. Good.</p>
+      </div>
+    </div>
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">🖼️ Feature Graphic</div>
+        <span class="tag tag-must">MANDATORY</span>
+      </div>
+      <div class="asset-size">1024 × 500 px · PNG</div>
+      <div class="asset-file">File: <a href="feature.html" target="_blank">feature.html</a></div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 1024 × 500<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> feature-graphic.png</p>
+      </div>
+    </div>
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">📱 Phone Screenshot 1</div>
+        <span class="tag tag-must">MANDATORY</span>
+      </div>
+      <div class="asset-size">390 × 844 px display → valid 9:16 PNG</div>
+      <div class="asset-file">File: <a href="screenshot-1.html" target="_blank">screenshot-1.html</a> — Home Screen</div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 390 × 844<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> phone-screenshot-1.png</p>
+      </div>
+    </div>
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">📱 Phone Screenshot 2</div>
+        <span class="tag tag-must">MANDATORY</span>
+      </div>
+      <div class="asset-size">390 × 844 px display → valid 9:16 PNG</div>
+      <div class="asset-file">File: <a href="screenshot-2.html" target="_blank">screenshot-2.html</a> — Services Screen</div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 390 × 844<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> phone-screenshot-2.png</p>
+      </div>
+    </div>
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">📱 Phone Screenshot 3</div>
+        <span class="tag tag-must">MANDATORY</span>
+      </div>
+      <div class="asset-size">390 × 844 px display → valid 9:16 PNG</div>
+      <div class="asset-file">File: <a href="screenshot-3.html" target="_blank">screenshot-3.html</a> — File Complaint</div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 390 × 844<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> phone-screenshot-3.png</p>
+      </div>
+    </div>
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">📱 Phone Screenshot 4</div>
+        <span class="tag tag-must">MANDATORY</span>
+      </div>
+      <div class="asset-size">390 × 844 px display → valid 9:16 PNG</div>
+      <div class="asset-file">File: <a href="screenshot-4.html" target="_blank">screenshot-4.html</a> — Notices</div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 390 × 844<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> phone-screenshot-4.png</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section">Tablet Assets (required by form)</h2>
+  <div class="assets-grid">
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">📟 7-inch Tablet — Screen 1</div>
+        <span class="tag tag-must">REQUIRED</span>
+      </div>
+      <div class="asset-size">600 × 960 px display → 1200×1920 ratio</div>
+      <div class="asset-file">File: <a href="tablet-1.html" target="_blank">tablet-1.html</a> — Home Screen</div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 600 × 960<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> tablet7-screenshot-1.png<br>
+        <strong>Upload under:</strong> 7-inch tablet section in Play Console</p>
+      </div>
+    </div>
+
+    <div class="asset-card mandatory">
+      <div class="asset-header">
+        <div class="asset-name">📟 7-inch Tablet — Screen 2</div>
+        <span class="tag tag-must">REQUIRED</span>
+      </div>
+      <div class="asset-size">600 × 960 px display → 1200×1920 ratio</div>
+      <div class="asset-file">File: <a href="tablet-2.html" target="_blank">tablet-2.html</a> — Services</div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 600 × 960<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> tablet7-screenshot-2.png</p>
+      </div>
+    </div>
+
+    <div class="asset-card">
+      <div class="asset-header">
+        <div class="asset-name">📟 10-inch Tablet — Screen 1</div>
+        <span class="tag tag-opt">USE SAME FILES</span>
+      </div>
+      <div class="asset-size">960 × 600 px display → 1920×1200 landscape</div>
+      <div class="asset-file">File: <a href="tablet-1.html" target="_blank">tablet-1.html</a></div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 960 × 600 (landscape)<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> tablet10-screenshot-1.png<br>
+        <strong>Note:</strong> Same HTML file, just rotate the DevTools viewport</p>
+      </div>
+    </div>
+
+    <div class="asset-card">
+      <div class="asset-header">
+        <div class="asset-name">📟 10-inch Tablet — Screen 2</div>
+        <span class="tag tag-opt">USE SAME FILES</span>
+      </div>
+      <div class="asset-size">960 × 600 px display → 1920×1200 landscape</div>
+      <div class="asset-file">File: <a href="tablet-2.html" target="_blank">tablet-2.html</a></div>
+      <div class="instructions">
+        <p><strong>DevTools size:</strong> 960 × 600<br>
+        <strong>DPR:</strong> 1<br>
+        <strong>Save as:</strong> tablet10-screenshot-2.png</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="warn-box">
+    <div class="icon">⚠️</div>
+    <p><strong>Play Console validation:</strong> If it rejects a screenshot for "wrong size ratio," upload at 1080×1920 instead — use DPR=2 in DevTools (390×844 × 2 ≈ 780×1688, still valid) or use a free tool like shots.so to wrap the mockup in a device frame at exact 1080×1920.</p>
+  </div>
+
+  <h2 class="section">Play Console — Where to upload</h2>
+  <div class="steps-banner">
+    <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>App icon:</strong> Store listings → Default → App icon → Upload icon-512.png</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Feature graphic:</strong> Store listings → Default → Feature graphic → Upload feature-graphic.png</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Phone screenshots:</strong> Store listings → Default → Phone → Upload all 4 phone PNGs</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text"><strong>7-inch tablet:</strong> Store listings → Default → 7-inch tablet → Upload tablet7-screenshot-1.png + tablet7-screenshot-2.png</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-text"><strong>10-inch tablet:</strong> Store listings → Default → 10-inch tablet → Upload tablet10-screenshot-1.png + tablet10-screenshot-2.png</div></div>
+    <div class="step-row"><div class="step-num">6</div><div class="step-text">Click <strong>Save</strong> → then go back to the Internal Testing opt-in link — it should now work ✓</div></div>
+  </div>
+
+</div>
+</body>
+</html>
